@@ -1,0 +1,18 @@
+@extends('layouts.app')
+
+@section('content')
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Create Contact</h1>
+        <a href="{{ route('records.index') }}" class="btn btn-secondary">Back to List</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="{{ route('records.store') }}" method="POST">
+                @csrf
+                @include('records.form')
+                <button type="submit" class="btn btn-primary">Save</button>
+            </form>
+        </div>
+    </div>
+@endsection
